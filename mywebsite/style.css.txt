@@ -1,0 +1,10 @@
+body{
+font-family:Arial;
+text-align:center;
+padding-top:100px;
+background:#f2f2f2;
+}
+
+h1{
+color:#0066cc;
+}
