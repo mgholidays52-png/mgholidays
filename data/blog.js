@@ -1,0 +1,48 @@
+export const blogPosts = [
+  {
+    slug: 'top-10-honeymoon-destinations-2025',
+    title: 'Top 10 Honeymoon Destinations for 2025',
+    excerpt: 'From the overwater villas of Maldives to the temples of Bali, discover the most romantic escapes for couples this year.',
+    category: 'Honeymoon',
+    author: 'MG Holidays Team',
+    date: '2025-05-18',
+    readTime: '6 min read',
+    image: 'https://images.unsplash.com/photo-1531789965484-b656c2777ae2?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    content: `## The dream begins here\n\nPlanning the perfect honeymoon can feel overwhelming with so many stunning destinations to choose from. After crafting hundreds of honeymoon experiences, our team has narrowed it down to ten unforgettable places.\n\n### 1. Maldives\nOverwater villas, coral reefs and unmatched privacy make Maldives the world's most iconic honeymoon destination.\n\n### 2. Bali\nA magical mix of temples, rice terraces and beach clubs — great for couples who want variety.\n\n### 3. Kashmir\nSnow-covered valleys, houseboats on Dal Lake and a romance you\'ll remember forever.\n\n### 4. Santorini\nWhitewashed villages and unforgettable Aegean sunsets.\n\n### 5. Kerala\nBackwater houseboats and Ayurvedic wellness for a rejuvenating start.\n\n### 6. Andaman\nSecluded white-sand beaches and turquoise seas closer to home.\n\n### 7. Switzerland\nCharming alpine villages and scenic train rides.\n\n### 8. Thailand\nBudget-friendly luxury in Phuket and Krabi.\n\n### 9. Mauritius\nAll-inclusive resorts and world-class beaches.\n\n### 10. Paris\nA classic — because some romances need the Eiffel Tower.`,
+  },
+  {
+    slug: 'kashmir-in-winter-complete-guide',
+    title: 'Kashmir in Winter: A Complete 2025 Travel Guide',
+    excerpt: 'Snow-capped Gulmarg, frozen Dal Lake and warm kahwa — everything you need to plan a magical winter Kashmir trip.',
+    category: 'Destinations',
+    author: 'MG Holidays Team',
+    date: '2025-04-22',
+    readTime: '8 min read',
+    image: 'https://images.unsplash.com/photo-1716099933931-628733759685?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    content: `## Kashmir in winter is a fairytale\n\nBetween December and February, Kashmir transforms into a snow-globe of pine forests, frozen lakes and cosy houseboats.\n\n### Best places to visit\n- **Gulmarg** for the world\'s highest Gondola and skiing\n- **Pahalgam** for peaceful snowfall\n- **Srinagar** for Dal Lake and Mughal gardens\n\n### What to pack\nHeavy woollens, thermal wear, snow boots, gloves and sunscreen (yes, even in snow).\n\n### Best time\nDecember to mid-February offers the heaviest snowfall.`,
+  },
+  {
+    slug: 'dubai-first-timer-guide',
+    title: 'Dubai First-Timer Guide: Attractions, Costs & Tips',
+    excerpt: 'Everything a first-time visitor should know about visiting Dubai — from Burj Khalifa to desert safari.',
+    category: 'Guides',
+    author: 'MG Holidays Team',
+    date: '2025-03-10',
+    readTime: '5 min read',
+    image: 'https://images.unsplash.com/photo-1506606401543-2e73709cebb4?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    content: `## Welcome to the city of gold\n\nDubai is a first-timer\'s dream — futuristic, safe, family-friendly and packed with experiences.\n\n### Must-do experiences\n- Burj Khalifa 124th floor\n- Desert safari with BBQ dinner\n- Dhow cruise dinner\n- Global Village (seasonal)\n\n### Best time to visit\nNovember to March. Summers are extremely hot.`,
+  },
+  {
+    slug: 'family-vacation-planning-tips',
+    title: '7 Smart Tips for Planning a Family Vacation',
+    excerpt: 'Multi-generational travel made easy — how to plan a stress-free holiday everyone actually enjoys.',
+    category: 'Travel Tips',
+    author: 'MG Holidays Team',
+    date: '2025-02-14',
+    readTime: '4 min read',
+    image: 'https://images.pexels.com/photos/3218443/pexels-photo-3218443.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    content: `## Family travel done right\n\nBig family? Kids and grandparents? Here are our seven best tips.\n\n1. Book direct flights\n2. Choose one-hotel bases\n3. Balance sightseeing and rest\n4. Pre-book major attractions\n5. Keep meal times flexible\n6. Pack a small medical kit\n7. Let us handle the logistics 😉`,
+  },
+];
+
+export const getBlogBySlug = (slug) => blogPosts.find((p) => p.slug === slug);
