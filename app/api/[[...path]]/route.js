@@ -4,23 +4,51 @@ import { v4 as uuidv4 } from 'uuid';
 
 const uri = process.env.MONGO_URL;
 const dbName = process.env.DB_NAME || 'mgholidays';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'mgholidays2025';
+
 let cached = global._mongo;
 if (!cached) cached = global._mongo = { conn: null, promise: null };
 
 async function getDb() {
+  if (!uri) throw new Error('MONGO_URL not configured');
   if (cached.conn) return cached.conn;
   if (!cached.promise) cached.promise = MongoClient.connect(uri).then((c) => c.db(dbName));
   cached.conn = await cached.promise;
   return cached.conn;
 }
 
-export async function GET(request, { params }) {
-  const { path = [] } = (await params) || {};
-  const route = Array.isArray(path) ? path.join('/') : path;
+function extractRoute(pathParam) {
+  if (!pathParam) return '';
+  return Array.isArray(pathParam) ? pathParam.join('/') : pathParam;
+}
 
-  if (!route) return NextResponse.json({ message: 'MG Holidays API' });
+export async function GET(request, { params }) {
+  const p = (await params) || {};
+  const route = extractRoute(p.path);
+
+  if (!route) return NextResponse.json({ message: 'MG Holidays API', ok: true });
+
+  // Admin: list enquiries (password via ?p= or x-admin-password header)
+  if (route === 'admin/enquiries') {
+    const url = new URL(request.url);
+    const provided = url.searchParams.get('p') || request.headers.get('x-admin-password');
+    if (provided !== ADMIN_PASSWORD) {
+      return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+    }
+    try {
+      const db = await getDb();
+      const items = await db.collection('enquiries').find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).limit(500).toArray();
+      return NextResponse.json({ items, count: items.length });
+    } catch (e) {
+      return NextResponse.json({ error: 'db_error', message: e?.message || 'unknown', items: [] }, { status: 500 });
+    }
+  }
 
   if (route === 'enquiries') {
+    // Legacy public endpoint — disabled in production; requires password too
+    const url = new URL(request.url);
+    const provided = url.searchParams.get('p');
+    if (provided !== ADMIN_PASSWORD) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
     try {
       const db = await getDb();
       const items = await db.collection('enquiries').find({}).sort({ createdAt: -1 }).limit(50).toArray();
@@ -29,12 +57,13 @@ export async function GET(request, { params }) {
       return NextResponse.json({ error: 'db_error' }, { status: 500 });
     }
   }
+
   return NextResponse.json({ error: 'not_found' }, { status: 404 });
 }
 
 export async function POST(request, { params }) {
-  const { path = [] } = (await params) || {};
-  const route = Array.isArray(path) ? path.join('/') : path;
+  const p = (await params) || {};
+  const route = extractRoute(p.path);
 
   if (route === 'enquiry') {
     try {
@@ -66,5 +95,19 @@ export async function POST(request, { params }) {
       return NextResponse.json({ error: 'bad_request' }, { status: 400 });
     }
   }
+
+  // Admin login endpoint — returns ok if password matches
+  if (route === 'admin/login') {
+    try {
+      const body = await request.json();
+      if (String(body.password || '') === ADMIN_PASSWORD) {
+        return NextResponse.json({ ok: true });
+      }
+      return NextResponse.json({ ok: false }, { status: 401 });
+    } catch {
+      return NextResponse.json({ error: 'bad_request' }, { status: 400 });
+    }
+  }
+
   return NextResponse.json({ error: 'not_found' }, { status: 404 });
 }

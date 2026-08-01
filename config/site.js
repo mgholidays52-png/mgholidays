@@ -8,20 +8,22 @@ export const siteConfig = {
   description:
     'MG Holidays crafts unforgettable domestic and international holiday packages. Honeymoon, family, group and customized tours at the best prices.',
   url: 'https://www.mgholidays.in',
-  logo: '/logo.svg',
+  logo: '/logo.png',
 
-  // === REPLACE THESE WITH REAL BUSINESS DETAILS ===
-  phone: '+91 99999 99999',
-  phoneRaw: '+919999999999',
-  whatsapp: '919999999999', // digits only, with country code, no + sign
+  // === Business details ===
+  phone: '+91 97378 61563',
+  phoneRaw: '+919737861563',
+  phoneAlt: '+91 94092 38652',
+  phoneAltRaw: '+919409238652',
+  whatsapp: '919737861563', // digits only, with country code, no + sign
   email: 'info@mgholidays.in',
   address: 'India',
-  // ================================================
+  // ========================
 
   social: {
-    instagram: 'https://instagram.com/mgholidays',
-    facebook: 'https://facebook.com/mgholidays',
-    youtube: 'https://youtube.com/@mgholidays',
+    instagram: 'https://www.instagram.com/mgholidays52',
+    facebook: 'https://www.facebook.com/share/193trPf1x1/',
+    youtube: '',
   },
 
   stats: [
@@ -36,4 +38,12 @@ export const waLink = (message = "Hi MG Holidays, I'd like to plan a trip.") =>
   `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const telLink = () => `tel:${siteConfig.phoneRaw}`;
+export const telLinkAlt = () => `tel:${siteConfig.phoneAltRaw}`;
 export const mailLink = () => `mailto:${siteConfig.email}`;
+
+// Analytics IDs — read from env at build time. Leave blank in .env to disable.
+export const analyticsConfig = {
+  gaId: process.env.NEXT_PUBLIC_GA_ID || '',
+  metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || '',
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID || '',
+};
