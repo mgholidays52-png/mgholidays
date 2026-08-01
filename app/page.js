@@ -6,6 +6,7 @@ import DestinationCard from '@/components/travel/DestinationCard';
 import PackageCard from '@/components/travel/PackageCard';
 import WhyChooseUs from '@/components/travel/WhyChooseUs';
 import Testimonials from '@/components/travel/Testimonials';
+import TravellerGallery from '@/components/travel/TravellerGallery';
 import FAQ from '@/components/travel/FAQ';
 import EnquiryForm from '@/components/travel/EnquiryForm';
 import { destinations } from '@/data/destinations';
@@ -151,8 +152,10 @@ export default function HomePage() {
 
       <Testimonials />
 
+      <TravellerGallery />
+
       {/* ENQUIRY */}
-      <section className="section-y">
+      <section id="enquiry" className="section-y">
         <div className="container-max grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
           <div>
             <div className="eyebrow">Get in touch</div>
